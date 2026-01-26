@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerMoveRunner : MonoBehaviour
 {    
@@ -12,6 +13,7 @@ public class PlayerMoveRunner : MonoBehaviour
     [SerializeField] float _jumpForce;
     Rigidbody _rb;
     [SerializeField] AudioSource audioplayer;
+    [SerializeField] private UnityEvent _endGame;
     private bool _isGrouned;
     //private bool _isObstacleContact;
     bool isMoving = false;
@@ -107,9 +109,10 @@ public class PlayerMoveRunner : MonoBehaviour
     private void PlayerDie()
     {
         _animator.SetTrigger("Collision");
+        _endGame.Invoke();
         //gameObject.SetActive(false);
         Debug.Log("T'est mort");
-        Destroy(this);
+        //Destroy(this);
     }
 
 

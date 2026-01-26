@@ -55,7 +55,7 @@ public class TerrainManager : MonoBehaviour
         GameObject roadGO = Instantiate(roadPrefab[roadId], transform);
         roadGO.transform.position = new Vector3(0, 0, roadlength * pIndex);
         roadList.Add(roadGO);
-        scoreManager.AddScore(100);
+        //scoreManager.AddScore(100);
     }
     private void RemoveRoad()
     {
